@@ -32,7 +32,7 @@ const transporter = nodemailer.createTransport({
     service:"gmail",
   host: "smtp.gmail.com",
   port: 587,
-  secure: false, // use STARTTLS (upgrade connection to TLS after connecting)
+  secure: false, 
   auth: {
     user: process.env.MY_ACCOUNT,
     pass: process.env.PASSWORD,
@@ -127,14 +127,17 @@ console.log("MY_ACCOUNT:", process.env.MY_ACCOUNT);
 console.log("PASSWORD exists:", !!process.env.PASSWORD);
 
 const webApk="https://go-out.onrender.com/"
-let imageSrc=""
+
 app.post("/username",async(req,res)=>{
     
     req.session.phone=req.body.phone
     req.session.name=req.body.name
 
+   
+        try{
+
     await con.query(
-    `INSERT INTO date(date,time,food,name,phone)
+ `INSERT INTO date(date,time,food,name,phone)
      VALUES($1,$2,$3,$4,$5)`,
     [
         req.session.date,
@@ -144,7 +147,7 @@ app.post("/username",async(req,res)=>{
         req.session.phone
     ]
 );
-   
+   let imageSrc=""
     if(req.session.food==="fts"){
 imageSrc="/kota.jpg" 
     }else if(req.session.food ==="ice-cream"){
@@ -168,9 +171,14 @@ imageSrc="/kota.jpg"
 <p>Food: ${req.session.food.toUpperCase()}</p>
 <img src="${webApk}${imageSrc}" alt="${req.session.food}" width="300">
 `;
-    testEmail(subject, msg);
+  await testEmail(subject, msg);
     res.render("complete",{username:req.session.name,dateChosen:req.session.date,timeChosen:req.session.time,foodChosen:req.session.food,src:imageSrc})
     
+        }catch(err){
+ console.error(err);
+        res.status(500).send(err.message);
+        }
+
 })
 
 app.get("/complete",async(req,res)=>{
