@@ -41,7 +41,7 @@ const transporter = nodemailer.createTransport({
     },
 });
 async function testEmail(subject, html) {
-  try {
+
     console.log("Attempting email...");
 
     const info = await transporter.sendMail({
@@ -51,12 +51,7 @@ async function testEmail(subject, html) {
       html,
     });
 
-    console.log("Email sent!");
-    console.log(info);
-  } catch (err) {
-    console.error("EMAIL ERROR:");
-    console.error(err);
-  }
+   
 }
 transporter.verify((error, success) => {
   if (error) {
