@@ -28,6 +28,9 @@ con.connect().then(()=>{
     console.log("connecting Failed!!!")
 })
 
+
+console.log("KEY exists:", !!process.env.KEY);
+console.log("KEY:", process.env.KEY?.slice(0, 10));
 const resend = new Resend(process.env.KEY);
 
 
