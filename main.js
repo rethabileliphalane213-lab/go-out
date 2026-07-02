@@ -27,18 +27,19 @@ con.connect().then(()=>{
     console.log("connecting Failed!!!")
 })
 
-
 const transporter = nodemailer.createTransport({
-    service:"gmail",
-  host: "smtp.gmail.com",
-  port: 587,
-  secure: false, 
-  auth: {
-    user: process.env.MY_ACCOUNT,
-    pass: process.env.PASSWORD,
-  },
+    service: "gmail",
+    host: "smtp.gmail.com",
+    port: 587,
+    secure: false,
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 10000,
+    auth: {
+        user: process.env.MY_ACCOUNT,
+        pass: process.env.PASSWORD,
+    },
 });
-
 async function testEmail(subject, html) {
   try {
     console.log("Attempting email...");
