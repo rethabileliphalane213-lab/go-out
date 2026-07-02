@@ -165,7 +165,7 @@ imageSrc="/kota.jpg"
 <img src="${webApk}${imageSrc}" alt="${req.session.food}" width="300">
 `;
  
-   resend.emails.send({
+  await resend.emails.send({
   from: 'onboarding@resend.dev',
   to: 'rethabileliphalane213@gmail.com',
   subject: subject,
