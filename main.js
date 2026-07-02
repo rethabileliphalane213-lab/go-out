@@ -6,6 +6,7 @@ const {Pool}=require("pg")
 const nodemailer=require("nodemailer")
 require("dotenv").config();
 const session=require("express-session")
+const {Resend}=require("resend")
 
 app.set("views", path.join(__dirname, "views"))
 app.use(express.static(path.join(__dirname,'public')))
@@ -27,19 +28,9 @@ con.connect().then(()=>{
     console.log("connecting Failed!!!")
 })
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    host: "smtp.gmail.com",
-    port: 587,
-    secure: false,
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 10000,
-    auth: {
-        user: process.env.MY_ACCOUNT,
-        pass: process.env.PASSWORD,
-    },
-});
+const resend = new Resend(process.env.KEY);
+
+
 async function testEmail(subject, html) {
 
     console.log("Attempting email...");
@@ -53,6 +44,8 @@ async function testEmail(subject, html) {
 
    
 }
+
+/*
 transporter.verify((error, success) => {
   if (error) {
     console.log(error);
@@ -60,6 +53,7 @@ transporter.verify((error, success) => {
     console.log("SMTP Ready");
   }
 });
+*/
 
 
 
@@ -167,13 +161,23 @@ imageSrc="/kota.jpg"
 <p>Food: ${req.session.food.toUpperCase()}</p>
 <img src="${webApk}${imageSrc}" alt="${req.session.food}" width="300">
 `;
-  await testEmail(subject, msg);
+ 
+   resend.emails.send({
+  from: 'onboarding@resend.dev',
+  to: 'rethabileliphalane213@gmail.com',
+  subject: subject,
+  html: msg
+});
+
     res.render("complete",{username:req.session.name,dateChosen:req.session.date,timeChosen:req.session.time,foodChosen:req.session.food,src:imageSrc})
     
         }catch(err){
  console.error(err);
         res.status(500).send(err.message);
         }
+
+
+     
 
 })
 
