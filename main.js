@@ -3,7 +3,7 @@ const express=require("express")
 const app=express()
 const path=require("node:path")
 const {Pool}=require("pg")
-const nodemailer=require("nodemailer")
+
 require("dotenv").config();
 const session=require("express-session")
 const {Resend}=require("resend")
@@ -34,29 +34,6 @@ console.log("KEY:", process.env.KEY?.slice(0, 10));
 const resend = new Resend(process.env.KEY);
 
 
-async function testEmail(subject, html) {
-
-    console.log("Attempting email...");
-
-    const info = await transporter.sendMail({
-      from: process.env.MY_ACCOUNT,
-      to: process.env.MY_ACCOUNT,
-      subject,
-      html,
-    });
-
-   
-}
-
-/*
-transporter.verify((error, success) => {
-  if (error) {
-    console.log(error);
-  } else {
-    console.log("SMTP Ready");
-  }
-});
-*/
 
 
 
@@ -151,8 +128,8 @@ imageSrc="/kota.jpg"
     }else if(req.session.food === "burger"){
         imageSrc="/burger.jpeg"
     }
-    else if(req.session.food ==="kasi chill"){
-        imageSrc="/kasi chill.jpg"
+    else if(req.session.food ==="kasi-chill"){
+        imageSrc="/kasi-chill.jpg"
     }else{
         imageSrc="/mystery.webp"
     }
@@ -185,7 +162,7 @@ imageSrc="/kota.jpg"
 })
 
 app.get("/complete",async(req,res)=>{
-
+res.redirect('/')
     
 })
 app.get("/no",(req,res)=>{
