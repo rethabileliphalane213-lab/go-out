@@ -18,8 +18,11 @@ app.use(session({
     saveUninitialized:true
 }))
 
-const con = new Pool({
+const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: false,
+  },
 });
 
 con.connect().then(()=>{
